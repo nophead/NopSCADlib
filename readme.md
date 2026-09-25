@@ -6771,7 +6771,7 @@ Creative Commons - Attribution - Share Alike license (see <https://creativecommo
 ### Modules
 | Module | Description |
 |:--- |:--- |
-| `printed_pulley(type)` | Draw a printable pulley |
+| `printed_pulley(type, round_screw_hole = false)` | Draw a printable pulley |
 | `printed_pulley_assembly(type, colour = pp1_colour)` | Draw a printed pulley with its grub screws in place |
 | `printed_pulley_teeth(type)` | Draw the pulley's teeth |
 

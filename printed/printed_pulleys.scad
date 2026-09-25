@@ -85,7 +85,7 @@ module printed_pulley_teeth(type) { //! Draw the pulley's teeth
                     }
 }
 
-module printed_pulley(type) { //! Draw a printable pulley
+module printed_pulley(type, round_screw_hole = false) { //! Draw a printable pulley
     ft = pulley_flange_thickness(type);
     hl = pulley_hub_length(type);
     w = pulley_width(type);
@@ -116,7 +116,10 @@ module printed_pulley(type) { //! Draw a printable pulley
                 for(i = [0 : pulley_screws(type) - 1])
                     rotate([-90, 180, i * -90])
                         if(show_supports())
-                            teardrop(r = screw_pilot_hole(pulley_screw(type)), h = pulley_flange_dia(type) / 2 + 1, center = false);
+                            if(round_screw_hole)
+                                cylinder(r = screw_pilot_hole(pulley_screw(type)), h = pulley_flange_dia(type) / 2 + 1, center = false);
+                            else
+                                teardrop(r = screw_pilot_hole(pulley_screw(type)), h = pulley_flange_dia(type) / 2 + 1, center = false);
                         else
                             cylinder(r = screw_radius(pulley_screw(type)), h = pulley_flange_dia(type) / 2 + 1);
     }
