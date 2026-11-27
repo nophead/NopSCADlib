@@ -7833,7 +7833,10 @@ Each vertex, apart from the first and the last, has an associated radius and the
 | `cap(facets, segment = 0, end)` | Create the mesh for an end cap |
 | `circle_points(r = 1, z = 0, dir = -1)` | Generate the points of a circle, setting z makes a single turn spiral |
 | `helical_twist_per_segment(r, pitch, sides)` | Calculate the twist around Z that rotate_from_to() introduces |
+| `interpolate_polygons(profile1, profile2, slices)` | Interpolate between two polygons with equal numbers of vertices |
+| `morph_to_circle(profile, r)` | Create a circle with the vertices spaced as the original profile |
 | `offset_paths(path, offsets, twists = 0)` | Create new paths offset from the original, optionally spiralling around it |
+| `poly_circle_points(r = 1, sides = undef, dir = -1)` | Generate the points of a poly_circle |
 | `rectangle_points(w, h)` | Generate the points of a rectangle |
 | `rounded_path(path)` | Convert a rounded_path, consisting of a start coordinate, vertex / radius pairs and then an end coordinate, to a path of points for sweep. |
 | `rounded_path_vertices(path)` | Show the unrounded version of a rounded_path for debug |

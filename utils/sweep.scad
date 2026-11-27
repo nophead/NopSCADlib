@@ -134,17 +134,27 @@ function sweep_transforms(path, loop = false, twist = 0, initial_rotation = unde
         let(za = rotation * lengths[i] / length)
             orientate(path[i], rotations[i] * rot3_z(za))
     ];
-
 //
 // Generate all the surface points of the swept volume.
 //
 function skin_points(profile, path, loop, twist = 0) =
-    let(profile4 = [for(p = profile) [p.x, p.y, p.z, 1]],
-
+    let(profile4 = [for(p = profile) [p.x, p.y, len(p) > 2 ? p.z : 0, 1]],
         transforms = sweep_transforms(path, loop, twist)
     )
     [for(t = transforms)
         each profile4 * t
+    ];
+//
+// Generate all the surface points of the swept volume with an array of profiles.
+//
+function skin_points_n(profiles, path, loop, twist = 0) =
+    assert(len(profiles) == len(path)) let(
+        transforms = sweep_transforms(path, loop, twist)
+    )
+    [for(i = [0 : len(transforms) - 1])
+         each assert(len(profiles[i]) == len(profiles[0]))
+            let(profile4 = [for(p = profiles[i]) [p.x, p.y, len(p) > 2 ? p.z : 0, 1]])
+                profile4 * transforms[i],
     ];
 
 function cap(facets, segment = 0, end) = //! Create the mesh for an end cap
@@ -165,8 +175,9 @@ function skin_faces(points, npoints, facets, loop, offset = 0) = //! Create the 
 function sweep(path, profile, loop = false, twist = 0) = //! Generate the point list and face list of the swept volume
     let(
         npoints = len(path),
-        facets = len(profile),
-        points = skin_points(profile, path, loop, twist),
+        multi_profiles = is_list(profile[0][0]),
+        facets = multi_profiles ? len(profile[0]) : len(profile),
+        points = multi_profiles ? skin_points_n(profile, path, loop, twist) : skin_points(profile, path, loop, twist),
         skin_faces = skin_faces(points, npoints, facets, loop),
         faces = loop ? skin_faces : concat([cap(facets)], skin_faces, [cap(facets, npoints - 1)])
     ) [points, faces];
@@ -177,9 +188,29 @@ module sweep(path, profile, loop = false, twist = 0, convexity = 1) { //! Draw a
     polyhedron(points = mesh[0], faces = mesh[1], convexity = convexity);
 }
 
+function interpolate_polygons(profile1, profile2, slices) = //! Interpolate between two polygons with equal numbers of vertices
+    assert(len(profile1) == len(profile2)) let(points = len(profile1))
+        let(n = slices - 1)
+        [
+            for(i = [0 : n])
+            [
+                for(j = [0 : points - 1])
+                     profile2[j] * i / n + profile1[j] * (1 - i / n),
+            ]
+        ];
+
+function morph_to_circle(profile, r) = //! Create a circle with the vertices spaced as the original profile
+    let(plen = path_length(profile), len = len(profile))
+        [for(i = 0, sum = 0, a = 0; i < len; i = i + 1, sum = sum + norm(profile[i % len] - profile[i - 1]), a = -360 * sum / plen)
+          r * [cos(a), sin(a), 0]];
+
 function circle_points(r = 1, z = 0, dir = -1) = //! Generate the points of a circle, setting z makes a single turn spiral
     let(sides = r2sides(r))
         [for(i = [0 : sides - 1]) let(a = dir * i * 360 / sides) [r * cos(a), r * sin(a), z * i / sides]];
+
+function poly_circle_points(r = 1, sides = undef, dir = -1) = //! Generate the points of a poly_circle
+    let(sides = sides(r, sides), cr = corrected_radius(r, sides))
+        [for(i = [0 : sides - 1]) let(a = dir * i * 360 / sides) [cr * cos(a), cr * sin(a), 0]];
 
 function rectangle_points(w, h) = [[-w/2, -h/2, 0], [-w/2, h/2, 0], [w/2, h/2, 0], [w/2, -h/2, 0]]; //! Generate the points of a rectangle
 

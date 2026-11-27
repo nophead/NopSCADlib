@@ -20,6 +20,7 @@ include <../utils/core/core.scad>
 use <../utils/sweep.scad>
 use <../utils/maths.scad>
 use <../utils/bezier.scad>
+use <../utils/rounded_polygon.scad>
 
 L_points =   [[0, 5, 0], [ 2, 5, 0],  [2, 2, 0], [10, 2, 0], [10, 0, 0], [0, 0, 0]];
 
@@ -62,3 +63,56 @@ paths = spiral_paths(rounded_path, 2, 1.5, 15, 0);
 for(i = [0 : len(paths) - 1])
     color(["red", "green"][i])
         sweep(paths[i],  circle_points(1.5, $fn = 64));
+
+module pipe() {
+    wall = 2;
+    pipe_od = 50;
+    apperture = 60;
+    apperture_r = 10;
+
+    pipe1_path = after([[0, 0, 0], [0, 0, eps]], arc_points(pipe_od, a = [90, -90, 180], al = 90, $fa = 1));
+
+    function corner(i, np, corner) = let(c = i == np / 2 || i == -np / 2) c == corner ? wall : 0;
+
+    inner_start_profile = let(np = 80, w = apperture, r = apperture_r, side = w - 2 * r) rounded_polygon([
+        for(y = [0 : -1 : -np / 2 + 1])
+            [ w / 2,    side * y / np, 0],
+
+        [ w / 2 - r, -w / 2 + r, r],
+
+        for(x = [np / 2 - 1 : -1 : -np / 2 + 1])
+            [side * x / np, - w / 2, 0],
+
+        [-w / 2 + r, -w / 2 + r, r],
+
+        for(y = [-np / 2 + 1 : 1 : np / 2 - 1])
+            [-w / 2, side * y / np, 0],
+
+        [-w / 2 + r,  w / 2 - r, r],
+
+        for(x = [-np / 2 + 1 : 1 : np / 2 - 1])
+            [side * x / np, w / 2, 0],
+
+        [ w / 2 - r,  w / 2 - r, r],
+
+        for(y = [np / 2 - 1 : -1 : 1])
+            [w / 2, side * y / np, 0],
+
+    ]);
+
+    outer_start_profile = offset(inner_start_profile, wall);
+    outer_end_profile = morph_to_circle(outer_start_profile, pipe_od / 2);
+    outer_profiles = interpolate_polygons(outer_start_profile, outer_end_profile, len(pipe1_path));
+
+    inner_end_profile = morph_to_circle(inner_start_profile, pipe_od / 2 - wall);
+    inner_path = after(after([[0, 0, -1], [0, 0, 0]], pipe1_path), [[0, 0, 0], [-1, 0, 0]]);
+    inner_profiles = interpolate_polygons(inner_start_profile, inner_end_profile, len(inner_path));
+
+    difference() {
+        sweep(pipe1_path, outer_profiles, convexity = 5);
+        sweep(inner_path, inner_profiles, convexity = 5);
+    }
+}
+
+translate([160, 0])
+    pipe();
