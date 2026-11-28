@@ -3466,15 +3466,16 @@ Face order is bottom, top, left, right, front, back.
 |   1 | `psu(ATX500)` |  PSU ATX500 |
 |   1 | `psu(ATX300)` |  PSU FSP300-60GHX |
 |   1 | `psu(KY240W)` |  PSU KY-240W-12-L - not shown |
+|   1 | `psu(LRS_150_24)` |  PSU LRS_150_24 |
 |   1 | `psu(NG_CB_200W_24V)` |  PSU NIUGUY CB-200W-24V |
 |   1 | `psu(NG_CB_500W_24V)` |  PSU NIUGUY CB-500W-24V |
 |   1 | `psu(PD_150_12)` |  PSU PD-150-12 |
 |   1 | `psu(S_250_48)` |  PSU S-250-48 |
 |   1 | `psu(S_300_12)` |  PSU S-300-12 |
 |   9 | `screw(No632_pan_screw, 8)` |  Screw 6-32 pan x  8mm |
-|   8 | `screw(M3_pan_screw, 8)` |  Screw M3 pan x  8mm |
+|  10 | `screw(M3_pan_screw, 8)` |  Screw M3 pan x  8mm |
 |   4 | `screw(M4_cap_screw, 8)` |  Screw M4 cap x  8mm |
-|   8 | `washer(M3_washer)` |  Washer  M3 x 7mm x 0.5mm |
+|  10 | `washer(M3_washer)` |  Washer  M3 x 7mm x 0.5mm |
 |  13 | `washer(M4_washer)` |  Washer  M4 x 9mm x 0.8mm |
 
 
@@ -6868,15 +6869,16 @@ The stl and assembly must be given a name and parameterless wrappers for the stl
 ### Vitamins
 | Qty | Module call | BOM entry |
 | ---:|:--- |:---|
-|   6 | `insert(F1BM3)` |  Heatfit insert M3 x 5.8mm |
-|   6 | `screw(M3_cap_screw, 10)` |  Screw M3 cap x 10mm |
-|   6 | `washer(M3_washer)` |  Washer  M3 x 7mm x 0.5mm |
-|   6 | `star_washer(M3_washer)` |  Washer star M3 x 0.5mm |
-|   3 | `ziptie(small_ziptie)` |  Ziptie 2.5mm x 100mm min length |
+|   8 | `insert(F1BM3)` |  Heatfit insert M3 x 5.8mm |
+|   8 | `screw(M3_cap_screw, 10)` |  Screw M3 cap x 10mm |
+|   8 | `washer(M3_washer)` |  Washer  M3 x 7mm x 0.5mm |
+|   8 | `star_washer(M3_washer)` |  Washer star M3 x 0.5mm |
+|   4 | `ziptie(small_ziptie)` |  Ziptie 2.5mm x 100mm min length |
 
 ### Printed
 | Qty | Filename |
 | ---:|:--- |
+|   1 | psu_shroud_LRS_150_24.stl |
 |   1 | psu_shroud_PD_150_12.stl |
 |   1 | psu_shroud_S_250_48.stl |
 |   1 | psu_shroud_S_300_12.stl |
@@ -6884,6 +6886,7 @@ The stl and assembly must be given a name and parameterless wrappers for the stl
 ### Assemblies
 | Qty | Name |
 | ---:|:--- |
+|   1 | PSU_shroud_LRS_150_24_assembly |
 |   1 | PSU_shroud_PD_150_12_assembly |
 |   1 | PSU_shroud_S_250_48_assembly |
 |   1 | PSU_shroud_S_300_12_assembly |
