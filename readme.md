@@ -3169,6 +3169,7 @@ Photo interrupter modules popular in robot kits and from China.
 ### Vitamins
 | Qty | Module call | BOM entry |
 | ---:|:--- |:---|
+|   1 | `photo_interrupter(ITR-9608)` |  ITR-9608 Photo interrupter |
 |   1 | `photo_interrupter(PH1)` |  PH1 Photo interrupter |
 
 
