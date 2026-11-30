@@ -314,7 +314,7 @@ translate([x0, linear_bearings_y]) {
 translate([x0, steppers_y])
     stepper_motors();
 
-translate([x0 + 450, steppers_y])
+translate([x0 + 490, steppers_y])
     gear_motors();
 
 translate([x0, sheets_y])
@@ -495,7 +495,7 @@ extrusion_brackets_y = rails_y + 250 + 70;
 sk_brackets_y = extrusion_brackets_y + 80;
 kp_pillow_blocks_y = sk_brackets_y + 60;
 bearing_blocks_y = kp_pillow_blocks_y + 60;
-BLDC_y = bearing_blocks_y + 180;
+BLDC_y = bearing_blocks_y + 190;
 pot_y = bearing_blocks_y;
 cable_strip_y = sheets_y + 30;
 
