@@ -3532,13 +3532,17 @@ Timing belt pulleys, both toothed and plain with internal bearings for idlers.
 | ---:|:--- |:---|
 |   1 | `pulley(GT2x16_pulley_9)` |  Pulley GT2 16 teeth |
 |   1 | `pulley(GT2x16_pulley)` |  Pulley GT2 16 teeth |
+|   1 | `pulley(GT2x20_pulley)` |  Pulley GT2 20 teeth |
 |   1 | `pulley(GT2x20_pulley_9)` |  Pulley GT2 20 teeth |
 |   1 | `pulley(GT2x80_pulley)` |  Pulley GT2 80 teeth |
 |   1 | `pulley(GT2x16_toothed_idler)` |  Pulley GT2 idler 16 teeth |
 |   1 | `pulley(GT2x16_toothed_idler_9)` |  Pulley GT2 idler 16 teeth |
 |   1 | `pulley(GT2x20_toothed_idler)` |  Pulley GT2 idler 20 teeth |
 |   1 | `pulley(GT2x20_toothed_idler_9)` |  Pulley GT2 idler 20 teeth |
+|   1 | `pulley(f623_2x_idler)` |  Pulley GT2 idler smooth 10mm |
+|   1 | `pulley(mr105f_2x_idler)` |  Pulley GT2 idler smooth 10mm |
 |   1 | `pulley(GT2x20_plain_idler)` |  Pulley GT2 idler smooth 12mm |
+|   1 | `pulley(f695_2x_idler)` |  Pulley GT2 idler smooth 13mm |
 |   1 | `pulley(GT2x16_plain_idler)` |  Pulley GT2 idler smooth 9.63mm |
 |   1 | `pulley(GT2x16x7_plain_idler)` |  Pulley GT2 idler smooth 9.63mm |
 |   1 | `pulley(GT2x20ob_pulley)` |  Pulley GT2OB 20 teeth |
@@ -3547,7 +3551,7 @@ Timing belt pulleys, both toothed and plain with internal bearings for idlers.
 |   1 | `pulley(T2p5x16_pulley)` |  Pulley T2.5 16 teeth |
 |   1 | `pulley(T5x10_pulley)` |  Pulley T5 10 teeth |
 |   1 | `screw(M3_grub_screw, 3)` |  Screw M3 grub x  3mm |
-|   2 | `screw(M3_grub_screw, 4.5)` |  Screw M3 grub x  4.5mm |
+|   4 | `screw(M3_grub_screw, 4.5)` |  Screw M3 grub x  4.5mm |
 |   2 | `screw(M3_grub_screw, 4)` |  Screw M3 grub x  4mm |
 |   6 | `screw(M3_grub_screw, 6)` |  Screw M3 grub x  6mm |
 |   3 | `screw(M4_grub_screw, 6)` |  Screw M4 grub x  6mm |
@@ -6783,7 +6787,7 @@ Creative Commons - Attribution - Share Alike license (see <https://creativecommo
 | Qty | Module call | BOM entry |
 | ---:|:--- |:---|
 |   1 | `screw(M3_grub_screw, 3)` |  Screw M3 grub x  3mm |
-|   2 | `screw(M3_grub_screw, 4.5)` |  Screw M3 grub x  4.5mm |
+|   4 | `screw(M3_grub_screw, 4.5)` |  Screw M3 grub x  4.5mm |
 |   2 | `screw(M3_grub_screw, 4)` |  Screw M3 grub x  4mm |
 |   6 | `screw(M3_grub_screw, 6)` |  Screw M3 grub x  6mm |
 |   3 | `screw(M4_grub_screw, 6)` |  Screw M4 grub x  6mm |
@@ -6800,6 +6804,7 @@ Creative Commons - Attribution - Share Alike license (see <https://creativecommo
 |   1 | printed_pulley_GT2x16_toothed_idler_9.stl |
 |   1 | printed_pulley_GT2x16x7_plain_idler.stl |
 |   1 | printed_pulley_GT2x20_plain_idler.stl |
+|   1 | printed_pulley_GT2x20_pulley.stl |
 |   1 | printed_pulley_GT2x20_pulley_9.stl |
 |   1 | printed_pulley_GT2x20_toothed_idler.stl |
 |   1 | printed_pulley_GT2x20_toothed_idler_9.stl |
@@ -6808,6 +6813,9 @@ Creative Commons - Attribution - Share Alike license (see <https://creativecommo
 |   1 | printed_pulley_GT2x80_pulley.stl |
 |   1 | printed_pulley_T2p5x16_pulley.stl |
 |   1 | printed_pulley_T5x10_pulley.stl |
+|   1 | printed_pulley_f623_2x_idler.stl |
+|   1 | printed_pulley_f695_2x_idler.stl |
+|   1 | printed_pulley_mr105f_2x_idler.stl |
 
 ### Assemblies
 | Qty | Name |
@@ -6821,6 +6829,7 @@ Creative Commons - Attribution - Share Alike license (see <https://creativecommo
 |   1 | printed_pulley_GT2x16x7_plain_idler_assembly |
 |   1 | printed_pulley_GT2x20_plain_idler_assembly |
 |   1 | printed_pulley_GT2x20_pulley_9_assembly |
+|   1 | printed_pulley_GT2x20_pulley_assembly |
 |   1 | printed_pulley_GT2x20_toothed_idler_9_assembly |
 |   1 | printed_pulley_GT2x20_toothed_idler_assembly |
 |   1 | printed_pulley_GT2x20ob_pulley_assembly |
@@ -6828,6 +6837,9 @@ Creative Commons - Attribution - Share Alike license (see <https://creativecommo
 |   1 | printed_pulley_GT2x80_pulley_assembly |
 |   1 | printed_pulley_T2p5x16_pulley_assembly |
 |   1 | printed_pulley_T5x10_pulley_assembly |
+|   1 | printed_pulley_f623_2x_idler_assembly |
+|   1 | printed_pulley_f695_2x_idler_assembly |
+|   1 | printed_pulley_mr105f_2x_idler_assembly |
 
 
 <a href="#top">Top</a>

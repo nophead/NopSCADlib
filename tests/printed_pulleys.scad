@@ -47,14 +47,15 @@ module do_list(list, show_metal) {
 }
 
 module printed_pulley_test(show_metal = false) {
-    translate([0, 10])
+    translate([0, max_d / 2])
         do_list(pulleys1, show_metal);
 
-    translate([0, -10])
+    translate([0,-max_d / 2])
         do_list(pulleys2, show_metal);
 
-    translate([split * (max_d + 5), 0])
-        do_list([pulleys[n]], show_metal);
+    if(show_metal) // too big for big picture
+        translate([(split + 1) * max_d + pulley_flange_dia(pulleys[n]) / 2, 0])
+            do_list([pulleys[n]], show_metal);
 }
 
 if($preview)

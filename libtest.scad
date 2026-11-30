@@ -491,7 +491,7 @@ translate([950, transformers_y + 110])
 
 belts_y = 0;
 rails_y = belts_y + 200;
-extrusion_brackets_y = rails_y + 250;
+extrusion_brackets_y = rails_y + 250 + 70;
 sk_brackets_y = extrusion_brackets_y + 80;
 kp_pillow_blocks_y = sk_brackets_y + 60;
 bearing_blocks_y = kp_pillow_blocks_y + 60;
@@ -515,7 +515,7 @@ translate([x4 + 175, belts_y, -20])
 translate([x4, rails_y + 130]) {
     rails();
 
-    translate([305, 0])
+    translate([305, 0, 30])
         sbr_rails();
 }
 

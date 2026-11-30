@@ -70,11 +70,11 @@ pulleys = [
        GT2x20_toothed_idler,
        GT2x20_toothed_idler_9,
 
-       GT2x80_pulley,
-
        f623_2x_idler,
        f695_2x_idler,
        mr105f_2x_idler,
+
+       GT2x80_pulley,
 ];
 
 use <pulley.scad>
