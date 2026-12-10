@@ -18,7 +18,9 @@
 //
 
 //!# NopSCADlib
-//! An ever expanding library of parts modelled in OpenSCAD useful for 3D printers and enclosures for electronics, etc.
+//! A library of parts modelled in OpenSCAD useful for 3D printers and enclosures for electronics, etc.
+//!
+//! See https://hydraraptor.blogspot.com/2026/12/the-end-game-mnd.html. I can no longer process pull requests. So this library is frozen.
 //!
 //! It contains lots of vitamins (the RepRap term for non-printed parts), some general purpose printed parts and some utilities.
 //! There are also Python scripts to generate Bills of Materials (BOMs),

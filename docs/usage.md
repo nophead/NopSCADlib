@@ -1,7 +1,5 @@
 # NopSCADlib usage
 
-See https://hydraraptor.blogspot.com/2026/12/the-end-game-mnd.html. I can no longer process pull requests.
-
 ## Requirements
 1. OpenSCAD 2021.01 or later, download it from here: https://www.openscad.org/downloads.html
 1. Python 3.6+ from https://www.python.org/downloads/
